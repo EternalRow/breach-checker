@@ -95,7 +95,7 @@ jobs:
       - name: Logowanie do GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
       - name: Pobranie obrazu z rejestru
-        run: docker compose pull backend, frontend, log
+        run: docker compose --profile monitoring pull backend frontend log
       - name: Uruchomienie całego projektu
         run: docker compose up -d --wait
       - name: Test dymny - zapytania przez frontend, jak z przeglądarki
