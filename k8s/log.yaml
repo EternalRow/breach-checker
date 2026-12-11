@@ -19,6 +19,11 @@ spec:
           imagePullPolicy: Never  # obraz tylko z lokalnego Dockera - klaster nie szuka go w rejestrze
           ports:
             - containerPort: 5001
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
 ---
 apiVersion: v1
 kind: Service
